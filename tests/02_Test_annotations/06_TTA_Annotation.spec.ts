@@ -6,12 +6,13 @@ test.skip('Verify the skipped login functionality', async ({ page }) => {
     // skip the test case
 });
 
-test.only('Verify the only login functionality', async ({ page }) => {
-// only this test case will run
+test('Verify the only login functionality', async ({ page }) => {
+// this test case will also run
 });
 
 test.fail('Verify the failed login functionality', async ({ page }) => {
     // this test case is expected to fail
+    expect(1).toBe(2);
 });
 
 test.fixme('Verify the fixme functionality ', async ({ page }) => {
