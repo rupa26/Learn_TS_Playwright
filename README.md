@@ -103,7 +103,7 @@ cd login-page
 python3 -m http.server 4173
 ```
 
-Then open `http://localhost:4173`.
+Then open `https://login-page-rr-smoky-kappa.vercel.app/`.
 
 ## Generate Tests
 
