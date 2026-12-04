@@ -1,6 +1,6 @@
 # Learning Playwright Project
 
-A learning workspace for Playwright and browser automation using JavaScript and TypeScript.
+A learning workspace for Playwright browser automation using JavaScript and TypeScript.
 
 ## Prerequisites
 
@@ -20,31 +20,53 @@ npx playwright install
 ```text
 tests/
 ├── 01_Playwright_basic/       Basic browser, context, and page examples
-├── 02_Test_annotations/       Test and describe annotations
+├── 02_Test_annotations/       Test.only, skip, fail, fixme, and describe examples
 ├── 03_Playwright_Codgen/      Tests created with Playwright Codegen
-└── 04_BCP/                    Standalone Playwright browser scripts
+├── 04_BCP/                    Browser context and browser project examples
+└── 05_Locators/               Navigation and element locator examples
+
+login-page/                    Standalone HTML, CSS, and JavaScript login page
+playwright.config.ts           Playwright project and browser configuration
 ```
 
-The Playwright configuration is in `playwright.config.ts`. Tests run by default in Chromium, Firefox, and WebKit.
+The Playwright configuration runs tests in Chromium, Firefox, and WebKit unless a project is selected.
 
 ## Run Tests
 
-Run all tests:
+Run every test in the `tests` folder:
 
 ```bash
-npx playwright test
+npx playwright test tests
+```
+
+Run all tests in Chromium only:
+
+```bash
+npx playwright test tests --project=chromium
 ```
 
 Run a single test file:
 
 ```bash
-npx playwright test tests/01_Playwright_basic/example.spec.ts
+npx playwright test tests/01_Playwright_basic/example.spec.ts --project=chromium
 ```
 
-Run tests in headed mode:
+Run a complete test folder:
 
 ```bash
-npx playwright test --headed
+npx playwright test tests/05_Locators --project=chromium
+```
+
+Run tests with a visible browser:
+
+```bash
+npx playwright test tests --project=chromium --headed
+```
+
+List all discovered tests:
+
+```bash
+npx playwright test --list
 ```
 
 View the HTML report:
@@ -53,21 +75,50 @@ View the HTML report:
 npx playwright show-report
 ```
 
-## Run a Standalone JavaScript Script
+## Test Discovery
 
-The browser lifecycle example can be run directly with Node.js:
+Playwright automatically discovers files with these patterns:
+
+- `*.spec.ts`
+- `*.spec.js`
+- `*.test.ts`
+- `*.test.js`
+
+Plain `.ts` files containing standalone scripts are not discovered as test files.
+
+## Test Annotations
+
+- `test.only()` runs only the focused test.
+- `test.skip()` skips a test.
+- `test.fail()` marks an expected failure.
+- `test.fixme()` marks a test that needs to be fixed later.
+- `test.describe()` groups related tests.
+
+Use `test()` instead of `test.only()` when all tests should run.
+
+## Open the Login Page Locally
 
 ```bash
-node tests/04_BCP/08_BCP_example.spec.js
+cd login-page
+python3 -m http.server 4173
 ```
 
-This example launches Chromium, creates a browser context and page, then closes them in reverse order.
+Then open `http://localhost:4173`.
+
+## Generate Tests
+
+Open Playwright Codegen:
+
+```bash
+npx playwright codegen https://app.thetestingacademy.com/playwright/ttacart/
+```
 
 ## Useful Commands
 
 ```bash
-npx playwright codegen
-npx playwright test --project=chromium
 npx playwright test --debug
 npx playwright test --reporter=line
+npx playwright test --project=firefox
+npx playwright test --project=webkit
+npx playwright test --workers=1
 ```
